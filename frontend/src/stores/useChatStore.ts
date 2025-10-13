@@ -23,8 +23,7 @@ interface ChatStore {
   setSelectedUser: (user: User | null) => void;
 }
 
-const baseUrl =
-  import.meta.env.MODE === 'development' ? 'http://localhost:3000' : '/';
+const baseUrl = import.meta.env.VITE_BACKEND_URL.split('/api')[0];
 
 const socket = io(baseUrl, {
   autoConnect: false, // only connect if user is authenticate

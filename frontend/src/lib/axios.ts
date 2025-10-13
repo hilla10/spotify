@@ -3,10 +3,7 @@ import type { AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 
 // Create Axios instance
 const api: AxiosInstance = axios.create({
-  baseURL:
-    import.meta.env.MODE === 'development'
-      ? 'http://localhost:3000/api'
-      : '/api',
+  baseURL: import.meta.env.VITE_BACKEND_URL,
 });
 
 // Define a type for the getToken function

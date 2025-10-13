@@ -31,7 +31,7 @@ await connectDB();
 
 app.use(
   cors({
-    origin: 'http://localhost:5000',
+    origin: process.env.FRONTEND_API,
     credentials: true,
   })
 );
@@ -77,13 +77,6 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/songs', songRoutes);
 app.use('/api/albums', albumRoutes);
 app.use('/api/stats', statisticRoutes);
-
-if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(path.join(__dirname, '../frontend/dist')));
-  app.use('{*splat}', (req, res) => {
-    res.sendFile(path.resolve(__dirname, '../frontend/dist/index.html'));
-  });
-}
 
 // error handler
 app.use((error, req, res, next) => {
