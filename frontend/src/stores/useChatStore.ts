@@ -24,7 +24,6 @@ interface ChatStore {
 }
 
 const baseUrl = import.meta.env.VITE_BACKEND_URL.split('/api')[0];
-
 const socket = io(baseUrl, {
   autoConnect: false, // only connect if user is authenticate
   withCredentials: true,
