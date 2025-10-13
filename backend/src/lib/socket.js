@@ -4,7 +4,7 @@ import Message from '../models/messageModel.js';
 export const initializeSocket = (server) => {
   const io = new Server(server, {
     cors: {
-      origin: process.env.FRONTEND_API,
+      origin: 'http://localhost:5000',
       credentials: true,
     },
   });
