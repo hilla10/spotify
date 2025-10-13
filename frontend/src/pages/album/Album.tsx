@@ -7,8 +7,10 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
 const formatDuration = (duration: number) => {
-  const minutes = Math.floor(duration / 60);
-  const seconds = duration % 60;
+  const totalSeconds = Math.round(duration);
+
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
   return `${minutes}:${seconds.toString().padStart(2, '0')}`;
 };
 
