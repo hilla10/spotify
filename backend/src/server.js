@@ -70,7 +70,7 @@ cron.schedule('0 * * * *', () => {
 });
 
 // API Routes
-app.get('/', (req, res) => res.send('API is Working'));
+// app.get('/', (req, res) => res.send('API is Working'));
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
